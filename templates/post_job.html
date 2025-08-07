@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post Job</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Post a Job</h2>
+    <form method="POST">
+      <label>Job Title</label>
+      <input type="text" name="title" required>
+      <label>Description</label>
+      <textarea name="description" required></textarea>
+      <label>Skills (comma separated)</label>
+      <input type="text" name="skills" required>
+      <button type="submit">Post Job</button>
+    </form>
+  </div>
+</body>
+</html>

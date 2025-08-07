@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, {{ session['username'] }}!</h2>
+    {% if session['user_type'] == 'employer' %}
+    <a href="{{ url_for('post_job') }}">Post a Job</a><br><br>
+    {% else %}
+    <a href="{{ url_for('upload_resume') }}">Upload Resume</a><br><br>
+    {% endif %}
+    <h3>Available Jobs</h3>
+    <ul>
+      {% for job in jobs %}
+        <li><strong>{{ job['title'] }}</strong> - {{ job['skills'] }}</li>
+      {% endfor %}
+    </ul>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+</body>
+</html>

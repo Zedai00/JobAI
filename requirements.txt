@@ -1,0 +1,7 @@
+flask
+werkzeug
+pandas
+scikit-learn
+nltk
+pymupdf
+

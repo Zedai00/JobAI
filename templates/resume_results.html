@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Analysis Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Resume Analysis</h2>
+
+    <h3>Extracted Skills:</h3>
+    <ul>
+      {% for skill in extracted_skills %}
+        <li>{{ skill }}</li>
+      {% endfor %}
+    </ul>
+
+    <h3>Resume Score:</h3>
+    <ul>
+      <li>Keyword Match: {{ score_data['keyword_score'] }}%</li>
+      <li>Length Score: {{ score_data['length_score'] }}%</li>
+      <li>Overall Score: {{ score_data['overall_score'] }}%</li>
+    </ul>
+
+    <h3>Top Job Matches:</h3>
+    <ul>
+      {% for match in job_matches %}
+        <li>{{ match['title'] }} - {{ match['score'] }}%</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
+
